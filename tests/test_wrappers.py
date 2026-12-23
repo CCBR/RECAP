@@ -107,7 +107,7 @@ cp "$PEAK_FIXTURES/${treatment%.bed}-W${12}-G${18}-islands-summary" "$6/"
 touch "$6/${treatment%.bed}-W${12}-G${18}-FDR1-island.bed"
 """
     output, log = run_wrapper(tmp_path, "RECAP_SICER.sh", "sicer", sicer, 2, 0,
-                              "--window", "100", "--gap", "200", "--species", "mm10")
+                              "--window", "100", "--gap", "200", "--genome", "mm10")
     result = output / "SICER_RECAP/treatment.RECAP.bootstrap_2-W100-G200-islands-summary"
     assert result.is_file(), log
     assert sorted(path.name for path in (output / "SICER_re-mix").iterdir()) == [

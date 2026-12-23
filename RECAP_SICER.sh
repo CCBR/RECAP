@@ -36,7 +36,7 @@ VERSION="1.0.2"
 REMIX_PATH=RECAP_Re-Mix.sh
 PERL_PATH=RECAP.pl
 SICER_PATH=sicer
-SPECIES=hg38
+GENOME=hg38
 # Text display commands
 bold=$(tput bold)
 normal=$(tput sgr0)
@@ -100,7 +100,7 @@ bash $REMIX_PATH -i $INPUT_DIR -t $CHIP_NAME -c $CONTROL_NAME -o $OUTPUT_DIR -m 
 cd $OUTPUT_DIR
 mkdir -p SICER_original
 cd $INPUT_DIR
-"$SICER_PATH" -t "$INPUT_DIR/$CHIP_NAME" -c "$INPUT_DIR/$CONTROL_NAME" -o "$OUTPUT_DIR/SICER_original" -s "$SPECIES" -rt 1 -w $WINDOW -f 100 -egf 1 -g $GAP -fdr 1 || exit 1
+"$SICER_PATH" -t "$INPUT_DIR/$CHIP_NAME" -c "$INPUT_DIR/$CONTROL_NAME" -o "$OUTPUT_DIR/SICER_original" -s "$GENOME" -rt 1 -w $WINDOW -f 100 -egf 1 -g $GAP -fdr 1 || exit 1
 
 # 3) Call re-mixed peaks using SICER specifying desired parameters
 # Please specify your own SICER parameters!
@@ -110,7 +110,7 @@ mkdir -p SICER_re-mix
 cd SICER_re-mix
 for (( i=1; i<=$BOOTSTRAP; i++ ))
 do
-  "$SICER_PATH" -t "$OUTPUT_DIR/re-mix/${CHIP_NAME%.bed}.bootstrap_$i.bed" -c "$OUTPUT_DIR/re-mix/${CONTROL_NAME%.bed}.bootstrap_$i.bed" -o "$OUTPUT_DIR/SICER_re-mix" -s "$SPECIES" -rt 1 -w $WINDOW -f 100 -egf 1 -g $GAP -fdr 1 || exit 1
+  "$SICER_PATH" -t "$OUTPUT_DIR/re-mix/${CHIP_NAME%.bed}.bootstrap_$i.bed" -c "$OUTPUT_DIR/re-mix/${CONTROL_NAME%.bed}.bootstrap_$i.bed" -o "$OUTPUT_DIR/SICER_re-mix" -s "$GENOME" -rt 1 -w $WINDOW -f 100 -egf 1 -g $GAP -fdr 1 || exit 1
 done
 
 # All non-SICER summary files in SICER_re-mix must be deleted if $BOOTSTRAP > 1
@@ -153,7 +153,7 @@ usage() {
   -e, --header      Header number of peak calling output files
 
   ${bold}OPTIONS:${normal}
-  --species         SICER2 species/genome build (default: hg38)
+  --genome          SICER2 genome build (default: hg38)
   -h, --help        Display this help and exit
 "
 }
@@ -196,7 +196,7 @@ while [[ $1 = -?* ]]; do
 	-g|--gap)       shift; GAP=${1} ;;
 	-b|--bootstrap) shift; BOOTSTRAP=${1} ;;
 	-e|--header)    shift; HEADER=${1} ;;
-	--species)      shift; SPECIES=${1} ;;
+	--genome)       shift; GENOME=${1} ;;
 	-h|--help)      usage >&2; exit 0 ;;
 		*)       echo "ERROR: Bad argument ${1}" ; exit 1 ;;
 	esac

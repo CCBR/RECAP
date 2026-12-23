@@ -65,11 +65,11 @@ Extra Arguments | Description
 ------------ | -------------
 -w, --window | Window size
 -g, --gap | Gap size
---species | SICER2 species/genome build, e.g. `hg38` or `mm10` (default: `hg38`)
+--genome | SICER2 genome build, e.g. `hg38` or `mm10` (default: `hg38`)
 
 Suppose we are interested in analyzing a treatment and control file with SICER.
 
-1. Open RECAP_SICER.sh and modify any peak-calling preferences in line 102 and 112 *except* the p-value threshold. The wrapper runs the SICER2 `sicer` command, and possible options are listed using ```sicer --help```. Currently, the recommended default SICER settings are used for regular peak calling. The genome defaults to hg38; use `--species` to select another SICER2-supported genome such as `mm10`. 
+1. Open RECAP_SICER.sh and modify any peak-calling preferences in line 102 and 112 *except* the p-value threshold. The wrapper runs the SICER2 `sicer` command, and possible options are listed using ```sicer --help```. Currently, the recommended default SICER settings are used for regular peak calling. The genome defaults to hg38; use `--genome` to select another SICER2-supported genome such as `mm10`.
 
 2. Run the script with the arguments below. Absolute directory paths must be specified and the output directory must already exist. A bootstrap of 1 is recommended and the header should be set to 0. The window and gap size must be specified here because they are used to name the resulting ```*-islands-summary``` files. Window = 100 and gap = 200 are the recommended default SICER settings for regular peak calling.    
    ```bash RECAP_SICER.sh -i ~/ -t treatment_file.bed -c control_file.bed -o ~/output_directory -b 1 -e 0 -w 100 -g 200```

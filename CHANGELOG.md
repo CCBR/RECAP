@@ -1,6 +1,6 @@
 ## RECAP development version
 
-- Add `--species` to `RECAP_SICER.sh` for running SICER2 on genomes other than hg38. (#14, @kelly-sovacool)
+- Add `--genome` to `RECAP_SICER.sh` for running SICER2 on genomes other than hg38. (#14, @kelly-sovacool)
 - Fix `RECAP_Re-Mix.sh` so each bootstrap uses a different random stream; previously every bootstrap was identical when a seed was set. Runs with the same seed still reproduce each bootstrap, and `bootstrap_1` is unchanged. (#13, @kelly-sovacool)
 
 ## RECAP [0.3.3](https://hub.docker.com/layers/nciccbr/recap/0.3.3/images/sha256-1e475b44f9b7cc9e55b62f9c2a555aa108da446893149bd5f65e49bfce93395b) (2026-12-23, [`41c8d34`](https://github.com/CCBR/RECAP/commit/41c8d34097))
