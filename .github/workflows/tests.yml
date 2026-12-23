@@ -31,8 +31,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Choose peak-caller image
+        id: image
+        env:
+          BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            BEFORE=HEAD^1
+          elif [[ "$BEFORE" != 0000000000000000000000000000000000000000 ]] &&
+               ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+          fi
+
+          if [[ "$BEFORE" == 0000000000000000000000000000000000000000 ]]; then
+            changes=Dockerfile
+          else
+            changes=$(git diff --name-only "$BEFORE" HEAD -- Dockerfile .dockerignore)
+          fi
+
+          if [[ -n "$changes" ]]; then
+            image=recap:test
+          else
+            image=nciccbr/recap:latest
+            if ! pull_output=$(docker pull "$image" 2>&1); then
+              printf '%s\n' "$pull_output" >&2
+              if [[ "$pull_output" != *"manifest unknown"* ]]; then
+                exit 1
+              fi
+              echo "::notice::Using RECAP 0.3.3 until the first release publishes latest"
+              image=nciccbr/recap:0.3.3
+              docker pull "$image"
+            fi
+          fi
+          echo "ref=$image" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@v4
+        if: steps.image.outputs.ref == 'recap:test'
       - name: Build RECAP image
+        if: steps.image.outputs.ref == 'recap:test'
         uses: docker/build-push-action@v7
         with:
           context: .
@@ -41,8 +79,10 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Run pytest suite with MACS2, SICER, and diffReps
+        env:
+          TEST_IMAGE: ${{ steps.image.outputs.ref }}
         run: |
-          docker run --rm -v "$PWD:/src" -w /src -e PYTHONDONTWRITEBYTECODE=1 recap:test \
+          docker run --rm -v "$PWD:/src" -w /src -e PYTHONDONTWRITEBYTECODE=1 "$TEST_IMAGE" \
             bash -c 'export PATH="/src:$PATH" && command -v macs2 sicer diffReps.pl && pip install pytest && python3 -m pytest -q -p no:cacheprovider -rs tests'
 
   test-status:
