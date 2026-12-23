@@ -1,5 +1,7 @@
 ## RECAP development version
 
+## RECAP [0.3.3](https://hub.docker.com/layers/nciccbr/recap/0.3.3/images/sha256-1e475b44f9b7cc9e55b62f9c2a555aa108da446893149bd5f65e49bfce93395b) (2026-12-23, [`41c8d34`](https://github.com/CCBR/RECAP/commit/41c8d34097))
+
 - Fix SICER and diffReps recalibration so both wrappers can find `RECAP.pl` on `PATH`. (#7, @kelly-sovacool)
 - Fix `RECAP_SICER.sh` so it runs the SICER2 `sicer` command installed in the Docker image. (#7, @kelly-sovacool)
 - Fix `RECAP_MACS.sh` and `RECAP_Re-Mix.sh` so they read the treatment and control BED files from `--input` instead of the working directory. (#7, @kelly-sovacool)
