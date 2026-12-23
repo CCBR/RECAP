@@ -87,7 +87,7 @@ fi
 
 # 1) Re-mix ChIP and control bed files
 mkdir -p $OUTPUT_DIR
-RECAP_Re-Mix.sh -i $INPUT_DIR -t $CHIP_NAME -c $CONTROL_NAME -o $OUTPUT_DIR -m unequal -b $BOOTSTRAP -s $SEED
+RECAP_Re-Mix.sh -i "$INPUT_DIR" -t "$CHIP_NAME" -c "$CONTROL_NAME" -o "$OUTPUT_DIR" -m unequal -b "$BOOTSTRAP" -s "$SEED" || exit 1
 
 # 2) Call original peaks using MACS
 # Please specify your own MACS parameters!

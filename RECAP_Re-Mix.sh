@@ -96,48 +96,54 @@ fi
 TREATMENT_NAME_BASE="${TREATMENT_NAME%.*}"
 CONTROL_NAME_BASE="${CONTROL_NAME%.*}"
 
-mkdir -p $OUTPUT_DIR/re-mix
+local remix_dir="$OUTPUT_DIR/re-mix"
+local treatment_prefix control_prefix pooled_reads
+mkdir -p "$remix_dir" || exit 1
 for (( BOOTSTRAP_COUNT=1; BOOTSTRAP_COUNT<=$BOOTSTRAP; BOOTSTRAP_COUNT++ ))
 do
+	treatment_prefix="$remix_dir/$TREATMENT_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT"
+	control_prefix="$remix_dir/$CONTROL_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT"
+	pooled_reads="$treatment_prefix.tmp"
+
 	echo ""
 	echo "${bold}Starting Re-Mixing Procedure #$BOOTSTRAP_COUNT ${normal}"
 	echo "Creating directory for re-mix files:"
 	echo "Check!"
 	
 	echo "Concatenating treatment and control libraries"
-	cat $TREATMENT_NAME $CONTROL_NAME > $OUTPUT_DIR/re-mix/$TREATMENT_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT.tmp
+	cat "$TREATMENT_NAME" "$CONTROL_NAME" > "$pooled_reads" || exit 1
 	echo "Check!"
 	
 	# If method is unequal
 	if [ $METHOD = 0 ]
 	then
 		echo "Unequal mixing method selected"
-		FIRST_LINES=$( wc -l < $TREATMENT_NAME )
-		LAST_LINES=$( wc -l < $CONTROL_NAME )
+		FIRST_LINES=$(wc -l < "$TREATMENT_NAME") || exit 1
+		LAST_LINES=$(wc -l < "$CONTROL_NAME") || exit 1
 		
 	# If method is equal
 	elif [ $METHOD = 1 ]
 	then
 		echo "Equal mixing method selected"
-		COMBINED_LINES=$(wc -l < $TREATMENT_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT.tmp)
+		COMBINED_LINES=$(wc -l < "$pooled_reads") || exit 1
 		FIRST_LINES=$(( COMBINED_LINES / 2 ))
 		LAST_LINES=$(( COMBINED_LINES - FIRST_LINES ))
 	fi
 	
 	echo "Re-mixing..."
-	shuf --random-source=<(get_seeded_random $SEED) -o $OUTPUT_DIR/re-mix/$TREATMENT_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT.tmp < $TREATMENT_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT.tmp
+	shuf --random-source=<(get_seeded_random "$SEED") -o "$pooled_reads" "$pooled_reads" || exit 1
 	echo "Check!"
 	
 	echo "Creating re-mixed treatment library"
-	head -n $FIRST_LINES $TREATMENT_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT.tmp > $OUTPUT_DIR/re-mix/$TREATMENT_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT.bed
+	head -n "$FIRST_LINES" "$pooled_reads" > "$treatment_prefix.bed" || exit 1
 	echo "Check!"
 	
 	echo "Creating re-mixed control library"
-	tail -n $LAST_LINES  $TREATMENT_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT.tmp > $OUTPUT_DIR/re-mix/$CONTROL_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT.bed
+	tail -n "$LAST_LINES" "$pooled_reads" > "$control_prefix.bed" || exit 1
 	echo "Check!"
 	
 	echo "Deleting temporary files"
-	rm $OUTPUT_DIR/re-mix/$TREATMENT_NAME_BASE.bootstrap_$BOOTSTRAP_COUNT.tmp
+	rm "$pooled_reads" || exit 1
 	echo "Check!"
 	echo "Completed re-mix #$BOOTSTRAP_COUNT"
 done
