@@ -1,5 +1,7 @@
 ## RECAP development version
 
+- Fix `RECAP_Re-Mix.sh` so each bootstrap uses a different random stream; previously every bootstrap was identical when a seed was set. Runs with the same seed still reproduce each bootstrap, and `bootstrap_1` is unchanged. (#13, @kelly-sovacool)
+
 ## RECAP [0.3.3](https://hub.docker.com/layers/nciccbr/recap/0.3.3/images/sha256-1e475b44f9b7cc9e55b62f9c2a555aa108da446893149bd5f65e49bfce93395b) (2026-12-23, [`41c8d34`](https://github.com/CCBR/RECAP/commit/41c8d34097))
 
 - Fix SICER and diffReps recalibration so both wrappers can find `RECAP.pl` on `PATH`. (#7, @kelly-sovacool)
