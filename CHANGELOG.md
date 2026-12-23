@@ -1,5 +1,7 @@
 ## RECAP development version
 
+## RECAP 0.4.0
+
 - Add `--genome` to `RECAP_SICER.sh` for running SICER2 on genomes other than hg38. (#14, @kelly-sovacool)
 - Fix `RECAP.pl` so each re-mix table counts once when `--bootstrap` is greater than 1. Earlier tables were counted more than once, which changed the recalibrated p-values. (#16, @kelly-sovacool)
 - Add `--seed` (`-s`) to `RECAP_SICER.sh` and `RECAP_diffReps.sh` so SICER and diffReps remixes are reproducible. (#15, @kelly-sovacool)
