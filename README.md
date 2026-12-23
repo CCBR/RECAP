@@ -44,6 +44,7 @@ Argument | Description
 -o, --output | Output file directory (absolute path and must exist)
 -b, --bootstrap | Number of re-mixes
 -e, --header | Header number of peak calling output files
+-s, --seed | Random seed passed to `RECAP_Re-Mix.sh` for reproducible re-mixes (optional)
 -h, --help | Display this help and exit
 
 From our simulated and ENCODE tests, we found RECAP-recalibrated MACS to yield the best peak calling results for ChIP-vs-Control data sets targeting sharp peaks from transcription factors. For broad peaks corresponding to histone modification, we would instead recommend using the SICER wrapper script or running MACS in broad mode. For differential ChIP-seq analysis between biological replicates, we would recommend using our diffeps wrapper script, although RECAP shows a minimal effect on p-value correction. If these three peak callers are unsuitable for your analysis, consider adapting the wrapper scripts based on the usage of ```RECAP.pl``` described further below.
