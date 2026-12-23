@@ -23,6 +23,7 @@ jobs:
         id: vars
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
         shell: bash
         run: |
           if [[ "$GITHUB_EVENT_NAME" == release ]]; then
@@ -35,12 +36,24 @@ jobs:
             echo "::error::Version must be a valid Docker tag"
             exit 1
           fi
+          if [[ "$version_tag" == latest ]]; then
+            echo "::error::The latest tag is reserved for stable releases"
+            exit 1
+          fi
+
+          tags="$NAMESPACE/$IMAGE_NAME:$version_tag"
+          if [[ "$GITHUB_EVENT_NAME" == release && "$PRERELEASE" == false ]]; then
+            tags+=",$NAMESPACE/$IMAGE_NAME:latest"
+          fi
 
           echo "the github ref is $GITHUB_REF_NAME"
           echo "github event_name is $GITHUB_EVENT_NAME"
           echo "the version tag is $version_tag"
-          echo "DATE=$(date +"%Y-%m-%d")" >> "$GITHUB_OUTPUT"
-          echo "VERSION_TAG=$version_tag" >> "$GITHUB_OUTPUT"
+          {
+            echo "DATE=$(date +"%Y-%m-%d")"
+            echo "VERSION_TAG=$version_tag"
+            echo "TAGS=$tags"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Login to DockerHub
         if: ${{ github.event_name != 'pull_request' }}
@@ -52,7 +65,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: ${{ github.event_name != 'pull_request' }}
-          tags: ${{ env.NAMESPACE }}/${{ env.IMAGE_NAME }}:${{ steps.vars.outputs.VERSION_TAG }}
+          tags: ${{ steps.vars.outputs.TAGS }}
           context: ${{ env.CONTEXT }}
           file: ${{ env.CONTEXT }}/Dockerfile
           build-args: |

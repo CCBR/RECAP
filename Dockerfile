@@ -1,13 +1,5 @@
 FROM ubuntu:20.04
 
-# build time variables
-ARG BUILD_DATE="000000"
-ENV BUILD_DATE=${BUILD_DATE}
-ARG BUILD_TAG="000000"
-ENV BUILD_TAG=${BUILD_TAG}
-ARG REPONAME="000000"
-ENV REPONAME=${REPONAME}
-
 RUN mkdir -p /opt2 && mkdir -p /data2
 ENV TZ=America/New_York
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
@@ -84,6 +76,19 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
 # install additional perl packages not available with apt-get
 RUN cpanm -v List::BinarySearch
 
+# install peak callers
+RUN pip install numpy==1.24.4 MACS2==2.2.9.1 SICER2==1.0.3
+RUN cpanm Statistics::TTest Math::CDF Parallel::ForkManager && \
+	cpanm https://github.com/shenlab-sinai/diffreps/archive/refs/tags/1.55.6.tar.gz
+
+# build time variables
+ARG BUILD_DATE="000000"
+ENV BUILD_DATE=${BUILD_DATE}
+ARG BUILD_TAG="000000"
+ENV BUILD_TAG=${BUILD_TAG}
+ARG REPONAME="000000"
+ENV REPONAME=${REPONAME}
+
 # copy RECAP source code
 RUN mkdir /opt2/RECAP/
 COPY *.* /opt2/RECAP/
@@ -92,11 +97,6 @@ ENV PATH="/opt2/RECAP/:${PATH}"
 
 # check recap installation
 RUN bash /opt2/RECAP/RECAP_MACS.sh --help
-
-# install peak callers
-RUN pip install numpy==1.24.4 MACS2==2.2.9.1 SICER2==1.0.3
-RUN cpanm Statistics::TTest Math::CDF Parallel::ForkManager && \
-	cpanm https://github.com/shenlab-sinai/diffreps/archive/refs/tags/1.55.6.tar.gz
 
 # cleanup
 WORKDIR /data2
