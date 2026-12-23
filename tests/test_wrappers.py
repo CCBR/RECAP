@@ -107,7 +107,9 @@ cp "$PEAK_FIXTURES/${treatment%.bed}-W${12}-G${18}-islands-summary" "$6/"
 touch "$6/${treatment%.bed}-W${12}-G${18}-FDR1-island.bed"
 """
     output, log = run_wrapper(tmp_path, "RECAP_SICER.sh", "sicer", sicer, 2, 0,
-                              "--window", "100", "--gap", "200", "--genome", "mm10")
+                              "--window", "100", "--gap", "200", "--genome", "mm10", "--seed", "20241211")
+
+    assert "Random seed: 20241211" in log
     result = output / "SICER_RECAP/treatment.RECAP.bootstrap_2-W100-G200-islands-summary"
     assert result.is_file(), log
     assert sorted(path.name for path in (output / "SICER_re-mix").iterdir()) == [
@@ -138,7 +140,9 @@ test "$treatment" = "treatment${control#control}"
 test "${14##*/}" = "${treatment%.bed}.txt"
 cp "$PEAK_FIXTURES/${14##*/}" "${14}"
 """
-    output, log = run_wrapper(tmp_path, "RECAP_diffReps.sh", "diffReps.pl", diffreps, 1, len(header))
+    output, log = run_wrapper(tmp_path, "RECAP_diffReps.sh", "diffReps.pl", diffreps, 1, len(header),
+                              "--seed", "20241211")
+    assert "Random seed: 20241211" in log
     result = output / "diffReps_RECAP/treatment.RECAP.bootstrap_1.txt"
     assert result.is_file(), log
     assert_recalibrated(result, header, [original[i] for i in (0, 2, 3)], TAB, DIFFREPS_ONE)

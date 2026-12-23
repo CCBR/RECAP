@@ -92,7 +92,7 @@ then
 fi
 
 # 1) Re-mix ChIP and control bed files
-bash $REMIX_PATH -i $INPUT_DIR -t $CHIP_NAME -c $CONTROL_NAME -o $OUTPUT_DIR -m unequal -b $BOOTSTRAP
+bash $REMIX_PATH -i $INPUT_DIR -t $CHIP_NAME -c $CONTROL_NAME -o $OUTPUT_DIR -m unequal -b $BOOTSTRAP -s "$SEED"
 
 # 2) Call original peaks using SICER
 # Please specify your own SICER parameters!
@@ -154,6 +154,7 @@ usage() {
 
   ${bold}OPTIONS:${normal}
   --genome          SICER2 genome build (default: hg38)
+  -s, --seed        Random seed for re-mixing (optional)
   -h, --help        Display this help and exit
 "
 }
@@ -195,6 +196,7 @@ while [[ $1 = -?* ]]; do
 	-w|--window)    shift; WINDOW=${1} ;;
 	-g|--gap)       shift; GAP=${1} ;;
 	-b|--bootstrap) shift; BOOTSTRAP=${1} ;;
+	-s|--seed)      shift; SEED=${1} ;;
 	-e|--header)    shift; HEADER=${1} ;;
 	--genome)       shift; GENOME=${1} ;;
 	-h|--help)      usage >&2; exit 0 ;;
