@@ -99,7 +99,7 @@ TREATMENT_NAME_BASE="${TREATMENT_NAME%.*}"
 CONTROL_NAME_BASE="${CONTROL_NAME%.*}"
 
 local remix_dir="$OUTPUT_DIR/re-mix"
-local treatment_prefix control_prefix pooled_reads
+local treatment_prefix control_prefix pooled_reads bootstrap_seed
 mkdir -p "$remix_dir" || exit 1
 for (( BOOTSTRAP_COUNT=1; BOOTSTRAP_COUNT<=$BOOTSTRAP; BOOTSTRAP_COUNT++ ))
 do
@@ -133,7 +133,13 @@ do
 	fi
 	
 	echo "Re-mixing..."
-	shuf --random-source=<(get_seeded_random "$SEED") -o "$pooled_reads" "$pooled_reads" || exit 1
+	# Give each bootstrap its own random stream; bootstrap 1 keeps the original seed.
+	bootstrap_seed="$SEED"
+	if (( BOOTSTRAP_COUNT > 1 ))
+	then
+		bootstrap_seed="${SEED}_${BOOTSTRAP_COUNT}"
+	fi
+	shuf --random-source=<(get_seeded_random "$bootstrap_seed") -o "$pooled_reads" "$pooled_reads" || exit 1
 	echo "Check!"
 	
 	echo "Creating re-mixed treatment library"
