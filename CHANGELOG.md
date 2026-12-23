@@ -1,6 +1,6 @@
 ## RECAP development version
 
-- Fix `RECAP_SICER.sh` and `RECAP_diffReps.sh` so they can find `RECAP.pl` on `PATH` when recalibrating results. (#7, @kelly-sovacool)
+- Fix SICER and diffReps recalibration so both wrappers can find `RECAP.pl` on `PATH`. (#7, @kelly-sovacool)
 - Fix `RECAP_SICER.sh` so it runs the SICER2 `sicer` command installed in the Docker image. (#7, @kelly-sovacool)
 - Fix `RECAP_MACS.sh` and `RECAP_Re-Mix.sh` so they read the treatment and control BED files from `--input` instead of the working directory. (#7, @kelly-sovacool)
 - Add `--chrlen` to `RECAP_diffReps.sh` for running diffReps on genomes other than hg19. (#7, @kelly-sovacool)
