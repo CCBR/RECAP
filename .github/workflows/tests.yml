@@ -44,3 +44,18 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/src" -w /src -e PYTHONDONTWRITEBYTECODE=1 recap:test \
             bash -c 'export PATH="/src:$PATH" && command -v macs2 sicer diffReps.pl && pip install pytest && python3 -m pytest -q -p no:cacheprovider -rs tests'
+
+  test-status:
+    runs-on: ubuntu-latest
+    needs: [compatibility, peak-callers]
+    if: always()
+    steps:
+      - name: Check test results
+        env:
+          COMPATIBILITY_RESULT: ${{ needs.compatibility.result }}
+          PEAK_CALLERS_RESULT: ${{ needs.peak-callers.result }}
+        run: |
+          if [[ "$COMPATIBILITY_RESULT" != success || "$PEAK_CALLERS_RESULT" != success ]]; then
+            echo "::error::Expected both test jobs to succeed (compatibility: $COMPATIBILITY_RESULT, peak-callers: $PEAK_CALLERS_RESULT)"
+            exit 1
+          fi
