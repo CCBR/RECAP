@@ -1,0 +1,18 @@
+## RECAP development version
+
+- Remix runs now work when the output directory differs from the working directory, and `RECAP_MACS.sh` stops if remixing fails. ([`3077121`](https://github.com/CCBR/RECAP/commit/3077121a92d63be0def0e6738c7ae5a7e9ac57cb), 2026-12-23; [#5](https://github.com/CCBR/RECAP/pull/5), @kelly-sovacool)
+
+## RECAP [0.3.2](https://hub.docker.com/layers/nciccbr/recap/0.3.2/images/sha256-ab39bf8c84a5214631e76192f041bd9448abad0f0b7b4931537792754f28350f) (2025-04-08, [`2b1e10c`](https://github.com/CCBR/RECAP/commit/2b1e10c823))
+
+- `RECAP_MACS.sh` now locates the remix and recalibration scripts through `PATH`.
+- Known issue: the remix script can exit successfully but leave empty remix BED files. It writes its temporary file to the output directory, then looks for it in the working directory. Use `0.3.0` for MACS2 runs that need working remixes.
+
+## RECAP [0.3.1](https://hub.docker.com/layers/nciccbr/recap/0.3.1/images/sha256-6e9e2affcc0c11525aa85444b8f85753022f79d51aee086cb487f4f6025c00a2) (2025-01-22, [`b4613b0`](https://github.com/CCBR/RECAP/commit/b4613b09f3))
+
+- The Docker image now includes SICER2.
+- Include the original MIT license. (#3, @kelly-sovacool)
+- Known issue: `RECAP_MACS.sh` can fail to find `RECAP.pl` when run outside the RECAP installation directory.
+
+## RECAP [0.3.0](https://hub.docker.com/layers/nciccbr/recap/0.3.0/images/sha256-f1e057558399313b9b682a9318faf33004826dca17a7e8582b14c4d942497807) (2024-12-11, [`e37780e`](https://github.com/CCBR/RECAP/commit/e37780e640))
+
+- Add `--seed` (`-s`) to make MACS2 remixes reproducible. (#2, @kelly-sovacool)
