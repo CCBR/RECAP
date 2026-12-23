@@ -1,5 +1,7 @@
 # CCBR RECAP fork
 
+[![Docker Hub version](https://img.shields.io/docker/v/nciccbr/recap?sort=semver&logo=docker&label=Docker%20Hub)](https://hub.docker.com/r/nciccbr/recap/tags)
+
 This is a fork of RECAP, originally introduced in:
 
 > Justin G Chitpin, Aseel Awdeh, Theodore J Perkins, RECAP reveals the true statistical significance of ChIP-seq peak calls, Bioinformatics, Volume 35, Issue 19, October 2019, Pages 3592–3598, https://doi.org/10.1093/bioinformatics/btz150
