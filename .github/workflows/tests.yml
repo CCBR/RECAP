@@ -1,0 +1,28 @@
+name: RECAP tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - docker
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cpanminus liblist-moreutils-perl libmath-utils-perl
+          sudo cpanm --mirror https://cpan.metacpan.org --mirror-only --notest List::BinarySearch
+          python -m pip install pytest
+      - name: Run pytest suite
+        run: python -m pytest -q tests
