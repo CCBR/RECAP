@@ -46,6 +46,7 @@ Argument | Description
 -o, --output | Output file directory (absolute path and must exist)
 -b, --bootstrap | Number of re-mixes
 -e, --header | Header number of peak calling output files
+-s, --seed | Random seed passed to `RECAP_Re-Mix.sh` for reproducible re-mixes (optional)
 -h, --help | Display this help and exit
 
 From our simulated and ENCODE tests, we found RECAP-recalibrated MACS to yield the best peak calling results for ChIP-vs-Control data sets targeting sharp peaks from transcription factors. For broad peaks corresponding to histone modification, we would instead recommend using the SICER wrapper script or running MACS in broad mode. For differential ChIP-seq analysis between biological replicates, we would recommend using our diffeps wrapper script, although RECAP shows a minimal effect on p-value correction. If these three peak callers are unsuitable for your analysis, consider adapting the wrapper scripts based on the usage of ```RECAP.pl``` described further below.
@@ -67,10 +68,11 @@ Extra Arguments | Description
 ------------ | -------------
 -w, --window | Window size
 -g, --gap | Gap size
+--genome | SICER2 genome build, e.g. `hg38` or `mm10` (default: `hg38`)
 
 Suppose we are interested in analyzing a treatment and control file with SICER.
 
-1. Open RECAP_SICER.sh and modify any peak-calling preferences in line 102 and 112 *except* the p-value threshold. The wrapper runs the SICER2 `sicer` command, and possible options are listed using ```sicer --help```. Currently, the recommended default SICER settings are used for regular peak calling on an hg38-sized genome. 
+1. Open RECAP_SICER.sh and modify any peak-calling preferences in line 102 and 112 *except* the p-value threshold. The wrapper runs the SICER2 `sicer` command, and possible options are listed using ```sicer --help```. Currently, the recommended default SICER settings are used for regular peak calling. The genome defaults to hg38; use `--genome` to select another SICER2-supported genome such as `mm10`.
 
 2. Run the script with the arguments below. Absolute directory paths must be specified and the output directory must already exist. A bootstrap of 1 is recommended and the header should be set to 0. The window and gap size must be specified here because they are used to name the resulting ```*-islands-summary``` files. Window = 100 and gap = 200 are the recommended default SICER settings for regular peak calling.    
    ```bash RECAP_SICER.sh -i ~/ -t treatment_file.bed -c control_file.bed -o ~/output_directory -b 1 -e 0 -w 100 -g 200```

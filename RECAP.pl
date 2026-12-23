@@ -27,6 +27,7 @@
 #   12/24/2018 - v1.2.3 - Funky distribution tail fixer (pseudocount re-mixed p-value)
 #   01/14/2019 - v1.2.4 - Remove all LFDR and no bootstrap folder
 #   01/16/2019 - v1.2.5 - Better instructions
+#   12/23/2026 - v1.2.6 - Count each re-mixed file once when bootstrapping
 #
 # CREDITS:
 # RECAP was developed by Justin G. Chitpin, Aseel Awdeh, and Theodore J. Perkins.
@@ -44,7 +45,7 @@
 
 # ==================================================================
 # Version
-our $version = "1.2.5";
+our $version = "1.2.6";
 
 # Modules
 use warnings;
@@ -69,7 +70,6 @@ BEGIN { our $start_run = time(); }
 my @remixList;    # Holds the names of bootstrapped re-mixed files
 my @fileOriginal; # Holds contents of original file
 my @fileRemix;    # Holds contents of re-mixed file
-my @fileRemix2;   # Holds contents of multiple re-mixed files
 my @columnsOriginal; # Holds contents of original file split by delimiter
 my @columnsRemix;    # Holds contents of original file split by delimiter
 my @pvalOrig;    # Original p-values
@@ -232,10 +232,9 @@ for ( my $i=0; $i<$bootstrap; $i++ ) {
 	open(my $importRemix, '<', $remixList[$i]);
 	while(<$importRemix>) {
 		next unless $. > $header;
-		push @fileRemix2, $_;
+		push @fileRemix, $_;
 	}
 	close $importRemix;
-	push @fileRemix, @fileRemix2;
 }
 print "Check!\n";
 
