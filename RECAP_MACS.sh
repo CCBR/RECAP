@@ -58,13 +58,13 @@ then
   exit 1
 fi
 
-if [[ ! -e $CHIP_NAME  ]]
+if [[ ! -e "$INPUT_DIR/$CHIP_NAME" ]]
 then
   echo -e "\nERROR: Treatment bed file does not exist"
   exit 1
 fi
 
-if [[ ! -e $CONTROL_NAME  ]]
+if [[ ! -e "$INPUT_DIR/$CONTROL_NAME" ]]
 then
   echo -e "\nERROR: Control bed file does not exist."
   echo -e "       Must include the full extension."
@@ -93,7 +93,7 @@ RECAP_Re-Mix.sh -i "$INPUT_DIR" -t "$CHIP_NAME" -c "$CONTROL_NAME" -o "$OUTPUT_D
 # Please specify your own MACS parameters!
 # NOTE: p-value threshold must be set to 0.1 for MACS
 mkdir -p $OUTPUT_DIR/MACS_original
-macs2 callpeak -t $CHIP_NAME -c $CONTROL_NAME --pvalue 0.10 -n ${CHIP_NAME%.*} --outdir "$OUTPUT_DIR/MACS_original"
+macs2 callpeak -t "$INPUT_DIR/$CHIP_NAME" -c "$INPUT_DIR/$CONTROL_NAME" --pvalue 0.10 -n ${CHIP_NAME%.*} --outdir "$OUTPUT_DIR/MACS_original"
 
 # 3) Call re-mixed peaks using MACS specifying desired parameters
 # Please specify your own MACS parameters!

@@ -34,6 +34,8 @@ The first two scripts should be runnable on any system with Bash and Perl instal
 
 ## Wrapper Script Usage
 
+Add the RECAP installation directory and the peak caller to your `PATH` before running a wrapper.
+
 Argument | Description
 ------------ | -------------
 -i, --input | Input treatment/control BED file directory (absolute path)
@@ -66,7 +68,7 @@ Extra Arguments | Description
 
 Suppose we are interested in analyzing a treatment and control file with SICER.
 
-1. Open RECAP_MACS.sh and modify any peak-calling preferences in line 104 and 114 *except* the p-value threshold. Possible options are listed in the SICER README.pdf. Currently, the recommended default SICER settings are used for regular peak calling on an hg38-sized genome. 
+1. Open RECAP_SICER.sh and modify any peak-calling preferences in line 102 and 112 *except* the p-value threshold. The wrapper runs the SICER2 `sicer` command, and possible options are listed using ```sicer --help```. Currently, the recommended default SICER settings are used for regular peak calling on an hg38-sized genome. 
 
 2. Run the script with the arguments below. Absolute directory paths must be specified and the output directory must already exist. A bootstrap of 1 is recommended and the header should be set to 0. The window and gap size must be specified here because they are used to name the resulting ```*-islands-summary``` files. Window = 100 and gap = 200 are the recommended default SICER settings for regular peak calling.    
    ```bash RECAP_SICER.sh -i ~/ -t treatment_file.bed -c control_file.bed -o ~/output_directory -b 1 -e 0 -w 100 -g 200```
@@ -75,9 +77,13 @@ Suppose we are interested in analyzing a treatment and control file with SICER.
 
 ### diffReps
 
+Extra Arguments | Description
+------------ | -------------
+-l, --chrlen | Chromosome length file passed to diffReps (absolute path; defaults to the built-in hg19 genome)
+
 Suppose we are interested in analyzing a treatment and control file with diffReps.
 
-1. Open RECAP_diffReps.sh and modify any peak-calling preferences in line 104 and 113 *except* the p-value threshold. Possible options are listed using ```diffReps.pl --help```. Currently, the recommended default diffReps settings are used for regular peak calling with an hg19-sized genome. 
+1. Open RECAP_diffReps.sh and modify any peak-calling preferences in line 114 and 123 *except* the p-value threshold. Possible options are listed using ```diffReps.pl --help```. Currently, the recommended default diffReps settings are used for regular peak calling with an hg19-sized genome. For other genomes, pass a tab-delimited file of chromosome names and lengths with ```--chrlen```. 
 
 2. Run the script with the arguments below. Absolute directory paths must be specified and the output directory must already exist. A bootstrap of 1 is recommended and the header should be set to 33.    
    ```bash RECAP_diffReps.sh -i ~/ -t treatment_file.bed -c control_file.bed -o ~/output_directory -b 1 -e 33```
