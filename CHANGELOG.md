@@ -1,5 +1,6 @@
 ## RECAP development version
 
+- Fix `RECAP_Re-Mix.sh` so each bootstrap uses a different random stream; previously every bootstrap was identical when a seed was set. Runs with the same seed still reproduce each bootstrap, and `bootstrap_1` is unchanged. (#13, @kelly-sovacool)
 - Fix SICER and diffReps recalibration so both wrappers can find `RECAP.pl` on `PATH`. (#7, @kelly-sovacool)
 - Fix `RECAP_SICER.sh` so it runs the SICER2 `sicer` command installed in the Docker image. (#7, @kelly-sovacool)
 - Fix `RECAP_MACS.sh` and `RECAP_Re-Mix.sh` so they read the treatment and control BED files from `--input` instead of the working directory. (#7, @kelly-sovacool)
