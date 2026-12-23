@@ -22,6 +22,7 @@ from recap_test_support import (
 
 
 def run_recap(directory, header, original, remixes, bootstrap, delim, software, pcol):
+    directory.mkdir(exist_ok=True)
     write_table(directory / "original", header, original)
     for i, rows in enumerate(remixes, start=1):
         write_table(directory / f"null.bootstrap_{i}", header, rows)
@@ -55,3 +56,11 @@ def test_diffreps_filters_downregulated_peaks(tmp_path):
                        [DIFFREPS_REMIX], 1, "t", "D", 3)
     kept_rows = [DIFFREPS_ORIGINAL[i] for i in (0, 2, 3)]
     assert_recalibrated(result, [], kept_rows, TAB, DIFFREPS_ONE)
+
+
+def test_each_remix_table_counts_once(tmp_path):
+    split = run_recap(tmp_path / "split", GENERIC_HEADER, GENERIC_ORIGINAL,
+                      GENERIC_REMIXES, 2, "c", "O", 2)
+    pooled = run_recap(tmp_path / "pooled", GENERIC_HEADER, GENERIC_ORIGINAL,
+                       [sum(GENERIC_REMIXES, [])], 1, "c", "O", 2)
+    assert split.read_text(encoding="ascii") == pooled.read_text(encoding="ascii")
