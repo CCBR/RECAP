@@ -34,6 +34,8 @@ The first two scripts should be runnable on any system with Bash and Perl instal
 
 ## Wrapper Script Usage
 
+Add the RECAP installation directory and the peak caller to your `PATH` before running a wrapper.
+
 Argument | Description
 ------------ | -------------
 -i, --input | Input treatment/control BED file directory (absolute path)

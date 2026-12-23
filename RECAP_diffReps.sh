@@ -115,7 +115,7 @@ done
 # NOTE: Check for correct header and p-value column if you obtain any errors here
 cd $OUTPUT_DIR
 mkdir diffReps_RECAP
-  perl $PERL_PATH --dirOrig "$OUTPUT_DIR/diffReps_original" --nameOrig "${CHIP_NAME%.bed}.txt" --dirRemix "$OUTPUT_DIR/diffReps_re-mix" --nameRemix "${CHIP_NAME%.*}" --dirOutput "$OUTPUT_DIR/diffReps_RECAP" --nameOutput "${CHIP_NAME%.bed}.RECAP.bootstrap_${BOOTSTRAP}.txt" --bootstrap $BOOTSTRAP --header $HEADER --pvalCol 13 --delim t --software D
+  perl -S "$PERL_PATH" --dirOrig "$OUTPUT_DIR/diffReps_original" --nameOrig "${CHIP_NAME%.bed}.txt" --dirRemix "$OUTPUT_DIR/diffReps_re-mix" --nameRemix "${CHIP_NAME%.*}" --dirOutput "$OUTPUT_DIR/diffReps_RECAP" --nameOutput "${CHIP_NAME%.bed}.RECAP.bootstrap_${BOOTSTRAP}.txt" --bootstrap $BOOTSTRAP --header $HEADER --pvalCol 13 --delim t --software D
 
 
 #################################################################

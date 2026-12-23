@@ -127,7 +127,7 @@ fi
 cd $OUTPUT_DIR
 mkdir -p SICER_RECAP
 
-  perl $PERL_PATH --dirOrig "$OUTPUT_DIR/SICER_original" --nameOrig "${CHIP_NAME%.bed}-W${WINDOW}-G${GAP}-islands-summary" --dirRemix "$OUTPUT_DIR/SICER_re-mix" --nameRemix "${CHIP_NAME%.bed}" --dirOutput "$OUTPUT_DIR/SICER_RECAP" --nameOutput "${CHIP_NAME%.bed}.RECAP.bootstrap_${BOOTSTRAP}-W${WINDOW}-G${GAP}-islands-summary" --bootstrap $BOOTSTRAP --header $HEADER --pvalCol 6 --delim t --software O
+  perl -S "$PERL_PATH" --dirOrig "$OUTPUT_DIR/SICER_original" --nameOrig "${CHIP_NAME%.bed}-W${WINDOW}-G${GAP}-islands-summary" --dirRemix "$OUTPUT_DIR/SICER_re-mix" --nameRemix "${CHIP_NAME%.bed}" --dirOutput "$OUTPUT_DIR/SICER_RECAP" --nameOutput "${CHIP_NAME%.bed}.RECAP.bootstrap_${BOOTSTRAP}-W${WINDOW}-G${GAP}-islands-summary" --bootstrap $BOOTSTRAP --header $HEADER --pvalCol 6 --delim t --software O
 
 #################################################################
 ######################## End Script Here ########################
