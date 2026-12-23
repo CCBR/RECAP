@@ -68,7 +68,8 @@ def assert_recalibrated(path, header, rows, sep, values):
     data = [line.split(sep) for line in lines[len(header):]]
     assert [sep.join(row[:-3]) for row in data] == rows
     assert [row[-1] for row in data] == [""] * len(rows)
-    for row, expected in zip(data, values, strict=True):
+    assert len(data) == len(values)
+    for row, expected in zip(data, values):
         assert [float(value) for value in row[-3:-1]] == pytest.approx(
             expected, rel=1e-12, abs=1e-14,
         )

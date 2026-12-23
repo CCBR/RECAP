@@ -97,12 +97,14 @@ def test_sicer_wrapper(tmp_path, bed_libraries):
         write_table(tmp_path / f"treatment.bootstrap_{i}-W100-G200-islands-summary",
                     [], island_rows(rows))
 
-    sicer = """test "$#" -eq 11
-test "$2" = "treatment${3#control}"
-test -s "$1/$2" && test -s "$1/$3" || { echo 'SICER fixture received an empty BED' >&2; exit 1; }
-test "${11}" = 1
-cp "$PEAK_FIXTURES/${2%.bed}-W$7-G${10}-islands-summary" "$4/"
-touch "$4/${2%.bed}-islands.bed"
+    sicer = """test "$#" -eq 20
+test "$1 $3 $5 ${11} ${17} ${19} ${20}" = '-t -c -o -w -g -fdr 1'
+test -s "$2" && test -s "$4" || { echo 'SICER fixture received an empty BED' >&2; exit 1; }
+treatment=${2##*/}
+control=${4##*/}
+test "$treatment" = "treatment${control#control}"
+cp "$PEAK_FIXTURES/${treatment%.bed}-W${12}-G${18}-islands-summary" "$6/"
+touch "$6/${treatment%.bed}-W${12}-G${18}-FDR1-island.bed"
 """
     output, log = run_wrapper(tmp_path, "RECAP_SICER.sh", "sicer", sicer, 2, 0,
                               "--window", "100", "--gap", "200")

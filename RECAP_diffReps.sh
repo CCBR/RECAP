@@ -91,6 +91,18 @@ fi
 
 
 
+if [[ -n $CHRLEN ]]
+then
+  if [[ ! -f $CHRLEN ]]
+  then
+    echo -e "\nERROR: Chromosome length file does not exist"
+    exit 1
+  fi
+  GENOME=(--chrlen "$CHRLEN")
+else
+  GENOME=(-gname hg19)
+fi
+
 # 1) Re-mix ChIP and control bed files
 bash $REMIX_PATH -i $INPUT_DIR -t $CHIP_NAME -c $CONTROL_NAME -o $OUTPUT_DIR -m unequal -b $BOOTSTRAP
 
@@ -99,7 +111,7 @@ bash $REMIX_PATH -i $INPUT_DIR -t $CHIP_NAME -c $CONTROL_NAME -o $OUTPUT_DIR -m 
 # NOTE: p-value threshold must be set to 1.0 for diffReps
 cd $OUTPUT_DIR
 mkdir -p diffReps_original
-diffReps.pl --treatment "$INPUT_DIR/$CHIP_NAME" --control "$INPUT_DIR/$CONTROL_NAME" -meth gt -gname hg19 --pval 1 --mode n --report "$OUTPUT_DIR/diffReps_original/${CHIP_NAME%.bed}.txt" --nohs --noanno --nsd 20
+diffReps.pl --treatment "$INPUT_DIR/$CHIP_NAME" --control "$INPUT_DIR/$CONTROL_NAME" -meth gt "${GENOME[@]}" --pval 1 --mode n --report "$OUTPUT_DIR/diffReps_original/${CHIP_NAME%.bed}.txt" --nohs --noanno --nsd 20
 
 # 3) Call re-mixed peaks using diffReps specifying desired parameters
 # Please specify your own diffReps parameters!
@@ -108,7 +120,7 @@ cd $OUTPUT_DIR
 mkdir -p diffReps_re-mix
 for (( i=1; i<=$BOOTSTRAP; i++ ))
 do
-  diffReps.pl --treatment "$OUTPUT_DIR/re-mix/${CHIP_NAME%.bed}.bootstrap_$i.bed" --control "$OUTPUT_DIR/re-mix/${CONTROL_NAME%.bed}.bootstrap_$i.bed" -meth gt -gname hg19 --pval 1 --mode n --report "$OUTPUT_DIR/diffReps_re-mix/${CHIP_NAME%.bed}.bootstrap_$i.txt" --nohs --noanno --nsd 20
+  diffReps.pl --treatment "$OUTPUT_DIR/re-mix/${CHIP_NAME%.bed}.bootstrap_$i.bed" --control "$OUTPUT_DIR/re-mix/${CONTROL_NAME%.bed}.bootstrap_$i.bed" -meth gt "${GENOME[@]}" --pval 1 --mode n --report "$OUTPUT_DIR/diffReps_re-mix/${CHIP_NAME%.bed}.bootstrap_$i.txt" --nohs --noanno --nsd 20
 done
 
 # 4) Recalibrate original peak p-values using RECAP
@@ -139,6 +151,7 @@ usage() {
   -e, --header      Header number of peak calling output files
 
   ${bold}OPTIONS:${normal}
+  -l, --chrlen      Chromosome length file for diffReps (absolute path; default: built-in hg19)
   -h, --help        Display this help and exit
 "
 }
@@ -180,6 +193,7 @@ while [[ $1 = -?* ]]; do
    	-o|--output)    shift; OUTPUT_DIR=${1} ;;
 	-b|--bootstrap) shift; BOOTSTRAP=${1} ;;
 	-e|--header)    shift; HEADER=${1} ;;
+	-l|--chrlen)    shift; CHRLEN=${1} ;;
 	-h|--help)      usage >&2; exit 0 ;;
 		*)       echo "ERROR: Bad argument ${1}" ; exit 1 ;;
 	esac

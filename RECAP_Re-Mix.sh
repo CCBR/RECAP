@@ -73,11 +73,13 @@ then
 	exit 1
 fi
 
-if [[ ! -e $TREATMENT_NAME || ! $TREATMENT_NAME == *.bed ]]
+local treatment_path="$INPUT_DIR/$TREATMENT_NAME"
+local control_path="$INPUT_DIR/$CONTROL_NAME"
+if [[ ! -e $treatment_path || ! $TREATMENT_NAME == *.bed ]]
 then
 	echo -e "\nERROR: Treatment bed file does not exist"
 	exit 1
-elif [[ ! -e $CONTROL_NAME ||  ! $CONTROL_NAME == *.bed ]]
+elif [[ ! -e $control_path ||  ! $CONTROL_NAME == *.bed ]]
 then
 	echo -e "\nERROR: Control bed file does not exist"
 	exit 1
@@ -111,15 +113,15 @@ do
 	echo "Check!"
 	
 	echo "Concatenating treatment and control libraries"
-	cat "$TREATMENT_NAME" "$CONTROL_NAME" > "$pooled_reads" || exit 1
+	cat "$treatment_path" "$control_path" > "$pooled_reads" || exit 1
 	echo "Check!"
 	
 	# If method is unequal
 	if [ $METHOD = 0 ]
 	then
 		echo "Unequal mixing method selected"
-		FIRST_LINES=$(wc -l < "$TREATMENT_NAME") || exit 1
-		LAST_LINES=$(wc -l < "$CONTROL_NAME") || exit 1
+		FIRST_LINES=$(wc -l < "$treatment_path") || exit 1
+		LAST_LINES=$(wc -l < "$control_path") || exit 1
 		
 	# If method is equal
 	elif [ $METHOD = 1 ]

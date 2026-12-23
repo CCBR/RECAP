@@ -94,7 +94,9 @@ ENV PATH="/opt2/RECAP/:${PATH}"
 RUN bash /opt2/RECAP/RECAP_MACS.sh --help
 
 # install peak callers
-RUN pip install MACS2 SICER2
+RUN pip install numpy==1.24.4 MACS2==2.2.9.1 SICER2==1.0.3
+RUN cpanm Statistics::TTest Math::CDF Parallel::ForkManager && \
+	cpanm https://github.com/shenlab-sinai/diffreps/archive/refs/tags/1.55.6.tar.gz
 
 # cleanup
 WORKDIR /data2

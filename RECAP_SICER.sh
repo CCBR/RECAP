@@ -99,7 +99,7 @@ bash $REMIX_PATH -i $INPUT_DIR -t $CHIP_NAME -c $CONTROL_NAME -o $OUTPUT_DIR -m 
 cd $OUTPUT_DIR
 mkdir -p SICER_original
 cd $INPUT_DIR
-bash $SICER_PATH  $INPUT_DIR $CHIP_NAME $CONTROL_NAME "$OUTPUT_DIR/SICER_original" hg38 1 $WINDOW 100 1 $GAP 1
+"$SICER_PATH" -t "$INPUT_DIR/$CHIP_NAME" -c "$INPUT_DIR/$CONTROL_NAME" -o "$OUTPUT_DIR/SICER_original" -s hg38 -rt 1 -w $WINDOW -f 100 -egf 1 -g $GAP -fdr 1 || exit 1
 
 # 3) Call re-mixed peaks using SICER specifying desired parameters
 # Please specify your own SICER parameters!
@@ -109,7 +109,7 @@ mkdir -p SICER_re-mix
 cd SICER_re-mix
 for (( i=1; i<=$BOOTSTRAP; i++ ))
 do
-  bash $SICER_PATH  "$OUTPUT_DIR/re-mix" "${CHIP_NAME%.bed}.bootstrap_$i.bed" "${CONTROL_NAME%.bed}.bootstrap_$i.bed" "$OUTPUT_DIR/SICER_re-mix" hg38 1 $WINDOW 100 1 $GAP 1
+  "$SICER_PATH" -t "$OUTPUT_DIR/re-mix/${CHIP_NAME%.bed}.bootstrap_$i.bed" -c "$OUTPUT_DIR/re-mix/${CONTROL_NAME%.bed}.bootstrap_$i.bed" -o "$OUTPUT_DIR/SICER_re-mix" -s hg38 -rt 1 -w $WINDOW -f 100 -egf 1 -g $GAP -fdr 1 || exit 1
 done
 
 # All non-SICER summary files in SICER_re-mix must be deleted if $BOOTSTRAP > 1

@@ -26,3 +26,21 @@ jobs:
           python -m pip install pytest
       - name: Run pytest suite
         run: python -m pytest -q tests
+
+  peak-callers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Build RECAP image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: recap:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Run pytest suite with MACS2, SICER, and diffReps
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src -e PYTHONDONTWRITEBYTECODE=1 recap:test \
+            bash -c 'export PATH="/src:$PATH" && command -v macs2 sicer diffReps.pl && pip install pytest && python3 -m pytest -q -p no:cacheprovider -rs tests'

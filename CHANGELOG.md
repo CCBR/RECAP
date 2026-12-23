@@ -1,6 +1,10 @@
 ## RECAP development version
 
 - Fix `RECAP_SICER.sh` and `RECAP_diffReps.sh` so they can find `RECAP.pl` on `PATH` when recalibrating results. (#7, @kelly-sovacool)
+- Fix `RECAP_SICER.sh` so it runs the SICER2 `sicer` command installed in the Docker image. (#7, @kelly-sovacool)
+- Fix `RECAP_MACS.sh` and `RECAP_Re-Mix.sh` so they read the treatment and control BED files from `--input` instead of the working directory. (#7, @kelly-sovacool)
+- Add `--chrlen` to `RECAP_diffReps.sh` for running diffReps on genomes other than hg19. (#7, @kelly-sovacool)
+- Add diffReps 1.55.6 to the Docker image and pin MACS2 2.2.9.1 and SICER2 1.0.3. (#7, @kelly-sovacool)
 - Remix runs now work when the output directory differs from the working directory, and `RECAP_MACS.sh` stops if remixing fails. ([`3077121`](https://github.com/CCBR/RECAP/commit/3077121a92d63be0def0e6738c7ae5a7e9ac57cb), 2026-12-23; [#5](https://github.com/CCBR/RECAP/pull/5), @kelly-sovacool)
 
 ## RECAP [0.3.2](https://hub.docker.com/layers/nciccbr/recap/0.3.2/images/sha256-ab39bf8c84a5214631e76192f041bd9448abad0f0b7b4931537792754f28350f) (2025-04-08, [`2b1e10c`](https://github.com/CCBR/RECAP/commit/2b1e10c823))
